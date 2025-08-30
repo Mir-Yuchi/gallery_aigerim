@@ -17,9 +17,6 @@ class PhotoForm(forms.ModelForm):
         cleaned = super().clean()
         album = cleaned.get('album')
         is_public = cleaned.get('is_public')
-        if album and album.author != self.initial.get('author') and self.instance.author_id is None:
-            # in create with initial set in view; or enforce with request in view
-            pass
         if album and album.is_public is False and is_public:
             raise forms.ValidationError("Фото в приватном альбоме не может быть публичным.")
         return cleaned

@@ -1,6 +1,7 @@
 from pathlib import Path
 import os
 import environ
+from urllib.parse import urlparse
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -54,23 +55,34 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'gallery_site.wsgi.application'
 
-# Database: Prefer explicit Postgres env vars; fallback to SQLite for local quickstart if not provided
+# Database: Prefer explicit Postgres env vars; fallback to SQLite for local quickstart
 DB_NAME = env.str("DB_NAME", default="")
 DB_USER = env.str("DB_USER", default="")
 DB_PASSWORD = env.str("DB_PASSWORD", default="")
 DB_HOST = env.str("DB_HOST", default="")
 DB_PORT = env.str("DB_PORT", default="")
-
 DATABASE_URL = env.str("DATABASE_URL", default="")
 
 if DATABASE_URL:
-    # Allow DATABASE_URL for convenience
-    import dj_database_url  # optional; but to avoid extra dep, we'll parse manually if possible
-    # If dj_database_url isn't installed, manually fall back to SQLite
+    # Parse DATABASE_URL like postgres://user:pass@host:port/name
     try:
-        DATABASES = {'default': dj_database_url.parse(DATABASE_URL, conn_max_age=600)}
+        parsed = urlparse(DATABASE_URL)
+        if parsed.scheme.startswith("postgres"):
+            DATABASES = {
+                'default': {
+                    'ENGINE': 'django.db.backends.postgresql',
+                    'NAME': parsed.path.lstrip('/'),
+                    'USER': parsed.username or '',
+                    'PASSWORD': parsed.password or '',
+                    'HOST': parsed.hostname or '',
+                    'PORT': parsed.port or '',
+                }
+            }
+        else:
+            # Unknown scheme -> fallback
+            DATABASES = {'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': BASE_DIR / 'db.sqlite3'}}
     except Exception:
-        DATABASES = {'default': {'ENGINE': 'django.db.backends.sqlite3','NAME': BASE_DIR / 'db.sqlite3'}}
+        DATABASES = {'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': BASE_DIR / 'db.sqlite3'}}
 elif all([DB_NAME, DB_USER, DB_PASSWORD, DB_HOST, DB_PORT]):
     DATABASES = {
         'default': {

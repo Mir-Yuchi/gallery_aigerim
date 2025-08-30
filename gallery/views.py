@@ -45,6 +45,10 @@ class PhotoDetailView(LoginRequiredMixin, DetailView):
         ctx['favorited_users'] = [fp.user for fp in photo.favorited_by.select_related('user').all()]
         # For buttons state
         ctx['is_favorited'] = self.request.user.is_authenticated and FavoritePhoto.objects.filter(user=self.request.user, photo=photo).exists()
+        # precompute share link for template convenience
+        if photo.share_token:
+            from django.urls import reverse
+            ctx['share_link'] = self.request.build_absolute_uri(reverse('photo_by_token', args=[photo.share_token]))
         return ctx
 
 

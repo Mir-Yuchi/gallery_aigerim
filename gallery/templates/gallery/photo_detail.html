@@ -32,7 +32,7 @@
       <h5>Доступ по ссылке</h5>
       {% if object.share_token %}
         <div class="input-group mb-2">
-          <input id="shareLink" class="form-control" value="{{ request.build_absolute_uri|slice:':-1' }}{% url 'photo_by_token' object.share_token %}" readonly>
+          <input id="shareLink" class="form-control" value="{{ share_link }}" readonly>
           <button class="btn btn-outline-secondary" onclick="navigator.clipboard.writeText(document.getElementById('shareLink').value)">Копировать</button>
         </div>
       {% else %}
