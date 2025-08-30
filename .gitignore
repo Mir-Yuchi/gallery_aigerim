@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.swp
+*.DS_Store
+
+# Django
+/staticfiles/
+/media/
+db.sqlite3
+
+# Env
+.env
+
+# IDE
+.vscode/
+.idea/

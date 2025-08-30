@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Удаление альбома{% endblock %}
+{% block content %}
+<h1>Удалить альбом "{{ object.title }}" и все его фото?</h1>
+<form method="post">{% csrf_token %}
+  <a href="{% url 'gallery:album_detail' object.pk %}" class="btn btn-secondary">Отмена</a>
+  <button type="submit" class="btn btn-danger">Удалить</button>
+</form>
+{% endblock %}

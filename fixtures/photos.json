@@ -1,0 +1,41 @@
+[
+  {
+    "model": "gallery.photo",
+    "pk": 1,
+    "fields": {
+      "image": "fixtures/sample1.jpg",
+      "caption": "Горы на рассвете",
+      "author": 2,
+      "album": 1,
+      "is_public": true,
+      "created_at": "2024-01-07T00:00:00Z",
+      "share_token": null
+    }
+  },
+  {
+    "model": "gallery.photo",
+    "pk": 2,
+    "fields": {
+      "image": "fixtures/sample2.jpg",
+      "caption": "Море",
+      "author": 2,
+      "album": 1,
+      "is_public": true,
+      "created_at": "2024-01-08T00:00:00Z",
+      "share_token": null
+    }
+  },
+  {
+    "model": "gallery.photo",
+    "pk": 3,
+    "fields": {
+      "image": "fixtures/sample3.jpg",
+      "caption": "Домашний кот",
+      "author": 2,
+      "album": 2,
+      "is_public": false,
+      "created_at": "2024-01-09T00:00:00Z",
+      "share_token": null
+    }
+  }
+]

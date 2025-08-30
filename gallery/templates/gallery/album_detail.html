@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Альбом: {{ object.title }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center">
+  <h1>{{ object.title }} {% if not object.is_public %}<span class="badge bg-secondary">приватный</span>{% endif %}</h1>
+  {% if user == object.author or user.is_staff %}
+    <div>
+      <a class="btn btn-outline-secondary btn-sm" href="{% url 'gallery:album_edit' object.pk %}">Редактировать</a>
+      <a class="btn btn-outline-danger btn-sm" href="{% url 'gallery:album_delete' object.pk %}">Удалить</a>
+    </div>
+  {% endif %}
+</div>
+<p>{{ object.description|linebreaks }}</p>
+
+{% if user.is_authenticated %}
+  {% if is_favorited %}
+    <button class="btn btn-warning mb-3" id="favBtn" data-type="album" data-id="{{ object.id }}" data-state="on">Удалить из избранного</button>
+  {% else %}
+    <button class="btn btn-primary mb-3" id="favBtn" data-type="album" data-id="{{ object.id }}" data-state="off">Добавить в избранное</button>
+  {% endif %}
+{% endif %}
+
+<div class="row">
+  {% for photo in object.photos.all %}
+    <div class="col-md-3 mb-3">
+      <div class="card">
+        <img src="{{ photo.image.url }}" class="card-img-top" alt="{{ photo.caption }}">
+        <div class="card-body">
+          <p class="card-text">{{ photo.caption }}</p>
+          <a href="{% url 'gallery:photo_detail' photo.pk %}" class="btn btn-sm btn-outline-secondary">Подробнее</a>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <p>В альбоме пока нет фотографий.</p>
+  {% endfor %}
+</div>
+
+<script src="{% static 'gallery/js/favorite.js' %}"></script>
+{% endblock %}

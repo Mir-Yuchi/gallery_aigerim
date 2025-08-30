@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Профиль {{ profile_user.get_full_name|default:profile_user.username }}{% endblock %}
+{% block content %}
+<h1>Профиль: {{ profile_user.get_full_name|default:profile_user.username }}</h1>
+
+{% if is_owner %}
+  <p><a href="{% url 'gallery:favorites' %}" class="btn btn-outline-primary btn-sm">Моё избранное</a></p>
+{% endif %}
+
+<h3>Публичные альбомы</h3>
+<div class="row">
+  {% for album in public_albums %}
+    <div class="col-md-4 mb-3">
+      <div class="card p-2">
+        <h5>{{ album.title }}</h5>
+        {% if user.is_authenticated %}
+          <a href="{% url 'gallery:album_detail' album.pk %}" class="stretched-link">Открыть</a>
+        {% endif %}
+      </div>
+    </div>
+  {% empty %}
+    <p>Нет публичных альбомов.</p>
+  {% endfor %}
+</div>
+
+<h3>Публичные фото без альбомов</h3>
+<div class="row">
+  {% for photo in public_photos_wo_album %}
+    <div class="col-md-3 mb-3">
+      <div class="card">
+        <img src="{{ photo.image.url }}" class="card-img-top" alt="{{ photo.caption }}">
+        <div class="card-body">
+          <p class="card-text">{{ photo.caption }}</p>
+          {% if user.is_authenticated %}
+            <a href="{% url 'gallery:photo_detail' photo.pk %}" class="btn btn-sm btn-outline-secondary">Подробнее</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <p>Нет фото.</p>
+  {% endfor %}
+</div>
+
+{% if is_owner %}
+  <hr>
+  <h3>Приватные альбомы</h3>
+  <div class="row">
+    {% for album in private_albums %}
+      <div class="col-md-4 mb-3">
+        <div class="card p-2">
+          <h5>{{ album.title }} (приватный)</h5>
+          <a href="{% url 'gallery:album_detail' album.pk %}" class="stretched-link">Открыть</a>
+        </div>
+      </div>
+    {% empty %}
+      <p>Нет приватных альбомов.</p>
+    {% endfor %}
+  </div>
+
+  <h3>Приватные фото без альбомов</h3>
+  <div class="row">
+    {% for photo in private_photos_wo_album %}
+      <div class="col-md-3 mb-3">
+        <div class="card">
+          <img src="{{ photo.image.url }}" class="card-img-top" alt="{{ photo.caption }}">
+          <div class="card-body">
+            <p class="card-text">{{ photo.caption }}</p>
+            <a href="{% url 'gallery:photo_detail' photo.pk %}" class="btn btn-sm btn-outline-secondary">Подробнее</a>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p>Нет приватных фото.</p>
+    {% endfor %}
+  </div>
+{% endif %}
+
+{% endblock %}
