@@ -1,4 +1,6 @@
 {% extends "base.html" %}
+{% load static %}
+
 {% block title %}{% if object %}Редактировать альбом{% else %}Создать альбом{% endif %}{% endblock %}
 {% block content %}
 <h1>{% if object %}Редактировать альбом{% else %}Создать альбом{% endif %}</h1>

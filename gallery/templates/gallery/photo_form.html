@@ -1,4 +1,6 @@
 {% extends "base.html" %}
+{% load static %}
+
 {% block title %}{% if object %}Редактировать фото{% else %}Добавить фото{% endif %}{% endblock %}
 {% block content %}
 <h1>{% if object %}Редактировать фото{% else %}Добавить фото{% endif %}</h1>
